@@ -59,6 +59,9 @@ echo "worker-comfyui: GPU available — $GPU_CHECK"
 # Ensure ComfyUI-Manager runs in offline network mode inside the container
 comfy-manager-set-mode offline || echo "worker-comfyui - Could not set ComfyUI-Manager network_mode" >&2
 
+mkdir -p /comfyui/models
+ln -sfn /runpod-volume/models/pulid /comfyui/models/pulid
+ln -sfn /runpod-volume/models/insightface /comfyui/models/insightface
 echo "worker-comfyui: Starting ComfyUI"
 
 # Allow operators to tweak verbosity; default is DEBUG.
