@@ -97,7 +97,7 @@ RUN uv pip install torch==2.11.0 torchvision==0.26.0 torchaudio==2.11.0 \
        done \
     && uv pip install "transformers>=4.50.3,<5" "huggingface-hub<1.0"
 
-# PuLID for Flux.2 Klein face identity (RenaStudio)
+# PuLID for Flux.2 Klein face identity (RenaStudio) (rebuild)
 RUN git clone https://github.com/iFayens/ComfyUI-PuLID-Flux2.git /comfyui/custom_nodes/ComfyUI-PuLID-Flux2 && pip install --no-cache-dir insightface onnxruntime-gpu open-clip-torch ml_dtypes numpy==1.26.4 nvidia-cudnn-cu12
 # Build-time smoke test: actually start ComfyUI (imports the full node graph) so
 # a startup-breaking dependency is caught HERE, at build time, instead of as a
